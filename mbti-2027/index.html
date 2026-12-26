@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF1DF">
+<meta name="description" content="16 型人格 2027 跨年限定小测试（MBTI 风、娱乐向）：12 道题，测出你的 2027 人格新物种。">
+<title>16 型人格 2027 · 跨年限定小测试</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FF4B2B'/%3E%3Ctext x='32' y='43' font-family='Arial Black,Arial' font-weight='900' font-size='28' text-anchor='middle' fill='%23FBF1DF'%3E27%3C/text%3E%3C/svg%3E">
+<style>
+/* =========================================================
+   16 型人格 2027 · MBTI 风 · 单文件 H5 小测试（跨年限定主题）
+   风格：奶油底 + 墨黑描边 + 撞色色块（小红书杂志感）
+   ========================================================= */
+:root {
+  --cream: #FBF1DF;
+  --cream-2: #F3E6CE;
+  --paper: #FFF9EE;
+  --ink: #1B1A17;
+  --muted: #5F574B;
+  --faint: #8B7F6E;
+  --line-soft: #E4D7BF;
+  --red: #FF4B2B;
+  --blue: #2F5BFF;
+  --yellow: #FFC93C;
+  --teal: #12A594;
+  --green: #1F9D6B;
+  --purple: #8E5BFF;
+  --pink: #FF6FA5;
+  --orange: #FF8A1F;
+  --font-sans: "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", "Microsoft YaHei", "Heiti SC", system-ui, -apple-system, sans-serif;
+  --font-serif: Georgia, "Times New Roman", "Songti SC", "STSong", "SimSun", serif;
+  --font-heavy: "Arial Black", "Helvetica Neue", Impact, var(--font-sans);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  background-color: #EDE3CE;
+  background-image: radial-gradient(rgba(27, 26, 23, .10) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+body.modal-open { overflow: hidden; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+[hidden] { display: none !important; }
+h1, h2, h3, p { margin: 0; }
+
+/* ---------- App 容器 ---------- */
+.app {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--cream);
+  background-image: radial-gradient(rgba(27, 26, 23, .055) 1px, transparent 1.2px);
+  background-size: 14px 14px;
+}
+@media (min-width: 640px) {
+  body { padding: 26px 0; }
+  .app {
+    min-height: calc(100vh - 52px);
+    border: 2px solid var(--ink);
+    border-radius: 30px;
+    box-shadow: 10px 10px 0 var(--ink);
+  }
+}
+
+.screen {
+  display: none;
+  flex-direction: column;
+  flex: 1 1 auto;
+  position: relative;
+  padding: 20px 22px 24px;
+}
+.screen.is-active { display: flex; animation: screenIn .35s cubic-bezier(.2, .8, .2, 1) both; }
+
+/* ---------- 通用组件 ---------- */
+.masthead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.masthead__brand {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-serif); font-weight: 900; font-size: 17px; letter-spacing: .01em;
+}
+.masthead__brand .dot {
+  width: 12px; height: 12px; flex: none; display: inline-block;
+  background: var(--red); border: 1.5px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+}
+.masthead__meta {
+  font-family: var(--font-serif); font-style: italic; font-weight: 700;
+  font-size: 11.5px; letter-spacing: .08em; color: var(--muted); white-space: nowrap;
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; padding: 16px 20px;
+  border: 2px solid var(--ink); border-radius: 16px;
+  font-weight: 800; font-size: 17.5px; letter-spacing: .03em; line-height: 1.3;
+  text-decoration: none; text-align: center;
+  transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease, opacity .12s ease;
+}
+.btn--primary {
+  background: var(--ink); color: #FFF7E8;
+  box-shadow: 5px 5px 0 var(--shadow, var(--red));
+}
+.btn--ghost {
+  background: var(--paper); color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.btn--primary:active, .btn--ghost:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--shadow, var(--ink)); }
+.btn--text {
+  width: auto; margin: 0 auto; padding: 10px 16px;
+  background: transparent; border-color: transparent; box-shadow: none;
+  color: var(--muted); font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px;
+}
+.btn--text:active { transform: none; box-shadow: none; }
+.btn[disabled] { opacity: .65; cursor: default; }
+
+.icon-btn {
+  width: 40px; height: 40px; flex: none;
+  display: inline-grid; place-items: center;
+  background: var(--paper); border: 2px solid var(--ink); border-radius: 12px;
+  box-shadow: 2px 2px 0 var(--ink);
+  font-size: 17px; font-weight: 800; line-height: 1;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.icon-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
+.icon-btn--sm { width: 34px; height: 34px; border-radius: 10px; font-size: 13px; }
+
+.mini-foot {
+  margin-top: 18px; text-align: center;
+  font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--faint);
+}
+
+/* ---------- 封面 ---------- */
+.screen--cover { gap: 16px; }
+.cover-main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 12px 0 6px; }
+.cover-poster { position: relative; padding: 4px 0 2px; }
+.cover-kicker {
+  font-family: var(--font-serif); font-style: italic; font-weight: 700;
+  font-size: 12px; letter-spacing: .14em; color: var(--muted); margin-bottom: 14px;
+}
+.cover-logo { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; user-select: none; }
+.cover-logo__type {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin: 24px 0 0 6px; padding: 10px 16px 12px 18px; white-space: nowrap;
+  background: var(--ink); color: var(--cream);
+  font-family: var(--font-heavy); font-weight: 900;
+  font-size: clamp(36px, 11vw, 53px); line-height: 1; letter-spacing: .01em;
+  border: 2px solid var(--ink); border-radius: 14px;
+  transform: rotate(-3deg); box-shadow: 6px 6px 0 var(--red);
+}
+.cover-logo__type small {
+  display: inline-block; padding: 4px 7px; border-radius: 7px;
+  background: var(--yellow); color: var(--ink);
+  font-family: var(--font-sans); font-weight: 800;
+  font-size: clamp(11px, 3vw, 13px); line-height: 1.2; letter-spacing: .02em;
+  transform: rotate(4deg); white-space: nowrap;
+}
+.cover-logo__year {
+  font-family: var(--font-serif); font-weight: 900; font-style: italic;
+  font-size: clamp(102px, 32vw, 148px); line-height: .82; letter-spacing: -.05em;
+  color: var(--red); text-shadow: 5px 5px 0 var(--ink);
+  margin-left: -4px; padding-right: 14px;
+}
+.sticker {
+  position: absolute; display: inline-block; white-space: nowrap;
+  font-weight: 800; border: 2px solid var(--ink); border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.sticker--yellow { top: 4px; right: 0; padding: 7px 14px; background: var(--yellow); font-size: 15px; transform: rotate(6deg); }
+.sticker--blue { right: 0; bottom: 8px; padding: 6px 12px; background: var(--blue); color: #FFF7E8; font-size: 12.5px; transform: rotate(-4deg); }
+
+.cover-sub {
+  margin-top: 20px;
+  font-size: clamp(23px, 6.2vw, 28px); font-weight: 900; line-height: 1.32; letter-spacing: .01em;
+}
+.cover-sub em {
+  font-style: normal; padding: 0 2px;
+  background: linear-gradient(transparent 58%, var(--yellow) 58%, var(--yellow) 94%, transparent 94%);
+}
+.cover-lead { margin-top: 12px; font-size: 14.5px; line-height: 1.75; font-weight: 500; color: var(--muted); }
+.cover-axes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.axis-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px; background: var(--paper);
+  border: 1.5px solid var(--ink); border-radius: 999px;
+  font-size: 12.5px; font-weight: 700; box-shadow: 2px 2px 0 var(--ink);
+}
+.axis-pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--ink)); border: 1px solid var(--ink); }
+
+.cover-cta { display: flex; flex-direction: column; gap: 10px; }
+.name-field { display: flex; flex-direction: column; gap: 7px; }
+.name-field__label {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 12.5px; font-weight: 800; letter-spacing: .03em; color: var(--ink);
+}
+.name-field__label::before { content: "✦"; color: var(--red); font-size: 12px; line-height: 1; }
+.name-field__input {
+  width: 100%; height: 50px; padding: 0 16px;
+  background: var(--paper); color: var(--ink);
+  border: 2px solid var(--ink); border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--yellow);
+  font-family: var(--font-sans); font-size: 16px; font-weight: 700; line-height: 1.2;
+  outline: none; -webkit-appearance: none; appearance: none;
+  transition: box-shadow .15s ease, transform .15s ease;
+}
+.name-field__input::placeholder { color: var(--faint); font-weight: 600; opacity: 1; }
+.name-field__input:focus { box-shadow: 4px 4px 0 var(--blue); transform: translate(-1px, -1px); }
+.cover-meta { text-align: center; font-size: 12.5px; font-weight: 700; letter-spacing: .05em; color: var(--muted); }
+
+.cover-foot {
+  margin-top: 4px; padding-top: 14px;
+  border-top: 2px dashed rgba(27, 26, 23, .25);
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+}
+.barcode {
+  width: 104px; height: 32px; flex: none; opacity: .88;
+  background: repeating-linear-gradient(90deg,
+    var(--ink) 0 2px, transparent 2px 5px, var(--ink) 5px 6px, transparent 6px 9px,
+    var(--ink) 9px 12px, transparent 12px 14px);
+}
+.cover-foot__text { text-align: right; font-size: 11.5px; line-height: 1.6; font-weight: 600; color: var(--faint); }
+.cover-foot__text strong { display: block; color: var(--ink); font-size: 12.5px; font-weight: 800; }
+
+/* ---------- 答题页 ---------- */
+.quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.quiz-top__count { font-family: var(--font-serif); font-weight: 700; font-size: 15px; color: var(--faint); letter-spacing: .02em; }
+.quiz-top__count #quiz-cur { font-size: 23px; font-weight: 900; color: var(--ink); margin-right: 2px; }
+.quiz-top__brand {
+  width: 112px; text-align: right; white-space: nowrap;
+  font-family: var(--font-serif); font-weight: 900; font-size: 12.5px; letter-spacing: .02em; color: var(--muted);
+}
+.progress { display: flex; gap: 5px; margin-top: 16px; }
+.progress i { flex: 1; height: 4px; border-radius: 99px; background: var(--line-soft); transition: background-color .25s ease; }
+.progress i.is-done { background: var(--ink); }
+.progress i.is-current { background: var(--red); }
+
+.q-stage { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 22px 0 10px; }
+.q-card {
+  background: var(--paper); border: 2px solid var(--ink); border-radius: 22px;
+  padding: 20px 18px 22px;
+  box-shadow: 6px 6px 0 var(--q-accent, var(--red));
+}
+.q-card.is-enter { animation: cardIn .32s cubic-bezier(.2, .8, .2, 1) both; }
+.q-scene { display: flex; align-items: center; gap: 9px; font-size: 12.5px; font-weight: 800; letter-spacing: .04em; color: var(--muted); }
+.q-scene__no {
+  background: var(--q-accent, var(--red)); color: var(--q-accent-fg, #FFF7E8);
+  border: 1.5px solid var(--ink); border-radius: 7px; padding: 3px 7px;
+  font-family: var(--font-serif); font-style: italic; font-weight: 800; letter-spacing: .02em;
+}
+.q-scene__line { width: 18px; height: 2px; border-radius: 2px; background: var(--ink); opacity: .3; }
+.q-text {
+  margin: 16px 0 20px;
+  font-size: clamp(20.5px, 5.7vw, 24.5px); font-weight: 800; line-height: 1.5; letter-spacing: .01em;
+}
+.q-options { display: flex; flex-direction: column; gap: 12px; }
+.opt {
+  display: flex; align-items: flex-start; gap: 12px; width: 100%;
+  padding: 14px 14px 15px; text-align: left;
+  background: var(--cream); border: 2px solid var(--ink); border-radius: 16px;
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 15.5px; font-weight: 600; line-height: 1.6;
+  transition: transform .12s ease, box-shadow .12s ease, background-color .15s ease, color .15s ease, opacity .2s ease;
+}
+.opt:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.opt:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.opt__key {
+  flex: none; width: 30px; height: 30px;
+  display: inline-grid; place-items: center;
+  background: var(--key-bg, var(--yellow)); color: var(--key-fg, var(--ink));
+  border: 2px solid var(--ink); border-radius: 9px;
+  font-family: var(--font-serif); font-weight: 900; font-size: 15px; line-height: 1;
+}
+.opt__text { flex: 1; padding-top: 2px; }
+.opt.is-picked { background: var(--ink); color: #FFF7E8; box-shadow: 3px 3px 0 var(--q-accent, var(--red)); transform: translate(2px, 2px); }
+.opt.is-dimmed { opacity: .32; }
+.opt.is-picked .opt__text { color: #FFF7E8; }
+.quiz-hint { margin-top: 16px; text-align: center; font-size: 12.5px; font-weight: 600; letter-spacing: .04em; color: var(--faint); }
+
+/* ---------- 结果页 ---------- */
+.screen--result { --accent: var(--red); --accent-fg: #FFF7E8; padding-bottom: 30px; }
+.result-hero { position: relative; margin-top: 18px; }
+.result-eyebrow {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-size: 12.5px; font-weight: 800; letter-spacing: .08em; color: var(--muted);
+}
+.result-eyebrow__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.result-issue { flex: none; font-family: var(--font-serif); font-style: italic; font-weight: 700; letter-spacing: .03em; color: var(--ink); }
+.result-code { display: flex; justify-content: center; gap: 10px; margin: 18px 0 18px; padding: 4px 0; }
+.code-tile {
+  --rot: 0deg;
+  width: clamp(56px, 15.5vw, 70px); aspect-ratio: 1 / 1;
+  display: grid; place-items: center;
+  background: var(--tile-bg); color: var(--tile-fg);
+  border: 2.5px solid var(--ink); border-radius: 16px; box-shadow: 4px 4px 0 var(--ink);
+  font-family: var(--font-serif); font-weight: 900; font-size: clamp(36px, 10.5vw, 46px); line-height: 1;
+  transform: rotate(var(--rot));
+  animation: tilePop .55s cubic-bezier(.2, .9, .3, 1.25) both; animation-delay: var(--d, 0s);
+}
+.code-tile:nth-child(1) { --rot: -5deg; }
+.code-tile:nth-child(2) { --rot: 3deg; }
+.code-tile:nth-child(3) { --rot: -2deg; }
+.code-tile:nth-child(4) { --rot: 4deg; }
+.result-name-wrap { position: relative; }
+.result-name {
+  display: inline; padding: 0 4px; margin-left: -4px;
+  font-size: clamp(32px, 9.4vw, 42px); font-weight: 900; line-height: 1.28; letter-spacing: .01em;
+  background: linear-gradient(transparent 64%, var(--accent) 64%, var(--accent) 95%, transparent 95%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.result-star {
+  position: absolute; right: 4px; bottom: 2px;
+  font-size: 26px; line-height: 1; color: var(--accent);
+  text-shadow: 1.5px 1.5px 0 var(--ink);
+  animation: spinSlow 10s linear infinite;
+}
+.result-tagline { margin-top: 12px; font-size: 16px; font-weight: 600; line-height: 1.65; color: #463F35; }
+
+.panel {
+  position: relative; margin-top: 14px; padding: 16px 16px 17px;
+  background: var(--paper); border: 2px solid var(--ink); border-radius: 18px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.panel__title { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 17px; font-weight: 900; letter-spacing: .02em; }
+.panel__title--sm { gap: 6px; margin-bottom: 10px; font-size: 15px; }
+.panel__no {
+  flex: none; padding: 3px 6px;
+  font-family: var(--font-serif); font-style: italic; font-weight: 700; font-size: 12px; line-height: 1;
+  border: 1.5px solid currentColor; border-radius: 6px; opacity: .8;
+}
+.panel__text { font-size: 15.5px; font-weight: 500; line-height: 1.8; color: #2E2A24; text-align: justify; }
+.panel__text--sm { font-size: 14px; line-height: 1.7; text-align: left; }
+.panel__text--strong { font-size: 17px; font-weight: 800; line-height: 1.7; color: var(--accent-fg); text-align: left; }
+.panel--forecast { background: var(--accent); color: var(--accent-fg); box-shadow: 5px 5px 0 var(--ink); }
+.panel--avoid { background: #FFF3D6; }
+
+.mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; align-items: stretch; }
+.mini-grid .panel { margin-top: 0; padding: 14px 13px 15px; box-shadow: 3px 3px 0 var(--ink); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip {
+  display: inline-block; padding: 4px 8px;
+  font-size: clamp(11px, 3.2vw, 12.5px); font-weight: 800; line-height: 1.4; white-space: nowrap;
+  background: var(--accent); color: var(--accent-fg);
+  border: 1.5px solid var(--ink); border-radius: 999px; box-shadow: 2px 2px 0 var(--ink);
+}
+
+.partner__id { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin: 2px 0 8px; }
+.partner__code {
+  font-family: var(--font-serif); font-weight: 900; font-size: 13px; letter-spacing: .02em;
+  padding: 3px 7px; border: 1.5px solid var(--ink); border-radius: 7px; box-shadow: 2px 2px 0 var(--ink);
+}
+.partner__name { font-size: 15px; font-weight: 900; }
+
+.axis-row + .axis-row { margin-top: 14px; }
+.axis-row__top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 7px; }
+.axis-row__name { font-size: 12.5px; font-weight: 800; letter-spacing: .06em; color: var(--muted); }
+.axis-row__score { font-family: var(--font-serif); font-weight: 700; font-size: 17px; line-height: 1; color: var(--ink); }
+.axis-row__score small { font-size: 11.5px; font-weight: 700; color: var(--faint); }
+.axis-row__bar { height: 12px; border-radius: 99px; background: #EDE1CB; border: 1.5px solid var(--ink); overflow: hidden; }
+.axis-row__bar > span { display: block; height: 100%; border-radius: 99px; }
+.axis-row__poles { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.axis-pole { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--faint); }
+.axis-pole em { font-style: normal; }
+.axis-pole.is-win { color: var(--ink); font-weight: 800; }
+.axis-pole i {
+  display: inline-grid; place-items: center; flex: none;
+  width: 20px; height: 20px; border-radius: 6px;
+  font-family: var(--font-serif); font-style: normal; font-weight: 900; font-size: 12px; line-height: 1;
+  border: 1.5px solid #C9BCA5; background: transparent; color: var(--faint);
+}
+.axis-pole.is-win i { border-color: var(--ink); }
+
+.result-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; }
+#screen-result .btn--primary { --shadow: var(--accent); }
+
+/* ---------- 海报弹窗 & Toast ---------- */
+.modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; }
+.modal[hidden] { display: none; }
+.modal__backdrop { position: absolute; inset: 0; background: rgba(27, 26, 23, .72); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.modal__sheet {
+  position: relative; width: min(100%, 400px); max-height: 92vh; max-height: 92dvh; overflow-y: auto;
+  background: var(--cream); border: 2px solid var(--ink); border-radius: 22px;
+  padding: 14px 14px 16px; box-shadow: 6px 6px 0 var(--ink);
+  animation: pop .3s cubic-bezier(.2, .8, .2, 1) both;
+}
+.modal__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.modal__head h3 { font-size: 17px; font-weight: 900; }
+.modal__hint { margin: 8px 0 12px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.poster-preview { margin-bottom: 14px; background: var(--paper); border: 2px solid var(--ink); border-radius: 14px; overflow: hidden; }
+.poster-preview img { display: block; width: 100%; height: auto; }
+.modal__tip { margin-top: 10px; text-align: center; font-size: 12px; font-weight: 600; color: var(--faint); }
+
+.toast {
+  position: fixed; left: 50%; bottom: 28px; z-index: 80;
+  max-width: 86vw; padding: 11px 18px;
+  background: var(--ink); color: #FFF7E8; border-radius: 999px;
+  font-size: 13.5px; font-weight: 700; text-align: center;
+  opacity: 0; pointer-events: none; transform: translate(-50%, 16px);
+  transition: opacity .25s ease, transform .25s ease;
+}
+.toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- 动画 ---------- */
+@keyframes screenIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes cardIn { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes tilePop {
+  0% { opacity: 0; transform: translateY(18px) rotate(0deg) scale(.7); }
+  100% { opacity: 1; transform: translateY(0) rotate(var(--rot, 0deg)) scale(1); }
+}
+@keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+
+.screen--result.is-active > * { animation: rise .5s cubic-bezier(.2, .8, .2, 1) both; }
+.screen--result.is-active > *:nth-child(1) { animation-delay: .02s; }
+.screen--result.is-active > *:nth-child(2) { animation-delay: .08s; }
+.screen--result.is-active > *:nth-child(3) { animation-delay: .14s; }
+.screen--result.is-active > *:nth-child(4) { animation-delay: .2s; }
+.screen--result.is-active > *:nth-child(5) { animation-delay: .26s; }
+.screen--result.is-active > *:nth-child(6) { animation-delay: .32s; }
+.screen--result.is-active > *:nth-child(7) { animation-delay: .38s; }
+.screen--result.is-active > *:nth-child(8) { animation-delay: .44s; }
+.screen--result.is-active > *:nth-child(9) { animation-delay: .5s; }
+.screen--result.is-active > *:nth-child(10) { animation-delay: .56s; }
+.screen--result.is-active > *:nth-child(11) { animation-delay: .62s; }
+.screen--result.is-active > *:nth-child(12) { animation-delay: .68s; }
+
+/* ---------- 小屏适配 & 减少动效 ---------- */
+@media (max-width: 359px) {
+  .screen { padding-left: 18px; padding-right: 18px; }
+  .result-star { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
+</style>
+</head>
+<body>
+<main class="app" id="app">
+
+  <!-- ================= 封面 ================= -->
+  <section class="screen screen--cover is-active" id="screen-cover" aria-labelledby="cover-title">
+    <header class="masthead">
+      <div class="masthead__brand"><span class="dot" aria-hidden="true"></span>16 型人格 2027</div>
+      <div class="masthead__meta">ISSUE 01 · 娱乐向</div>
+    </header>
+
+    <div class="cover-main">
+      <div class="cover-poster">
+        <div class="cover-kicker">2026 → 2027 · NEW YEAR EDITION</div>
+        <h1 class="cover-logo" id="cover-title">
+          <span class="cover-logo__type">16 型人格<small>MBTI 风</small></span>
+          <span class="cover-logo__year">2027</span>
+        </h1>
+        <span class="sticker sticker--yellow">跨年限定</span>
+        <span class="sticker sticker--blue">12 题 · 1 分钟</span>
+      </div>
+
+      <p class="cover-sub">跨年测一测，你的<br><em>2027 人格新物种</em></p>
+      <p class="cover-lead">2026 的最后一晚，别只顾着倒数：<br>先花 1 分钟，看看 2027 的你会是什么样。</p>
+      <div class="cover-axes" aria-label="四个测试维度">
+        <span class="axis-pill"><i style="--dot:#2F5BFF"></i>AI 浓度</span>
+        <span class="axis-pill"><i style="--dot:#FF4B2B"></i>社交浓度</span>
+        <span class="axis-pill"><i style="--dot:#FF8A1F"></i>前进姿态</span>
+        <span class="axis-pill"><i style="--dot:#FF6FA5"></i>玄学浓度</span>
+      </div>
+    </div>
+
+    <div class="cover-cta">
+      <div class="name-field">
+        <label class="name-field__label" for="nickname-input">输入昵称，生成你的专属测试结果</label>
+        <input class="name-field__input" id="nickname-input" name="nickname" type="text" maxlength="12" placeholder="你的昵称 / 小名（选填）" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+      </div>
+      <div class="cover-meta">12 道题 · 凭直觉选 · 30 秒出结果</div>
+      <button class="btn btn--primary" id="btn-start" type="button">开始测测我的 2027 →</button>
+    </div>
+
+    <footer class="cover-foot">
+      <div class="barcode" aria-hidden="true"></div>
+      <div class="cover-foot__text">
+        <strong data-bind="brand" hidden></strong>
+        MBTI 风 · 仅供娱乐 · 非专业心理测评
+      </div>
+    </footer>
+  </section>
+
+  <!-- ================= 答题 ================= -->
+  <section class="screen screen--quiz" id="screen-quiz" aria-labelledby="q-text">
+    <header class="quiz-top">
+      <button class="icon-btn" id="btn-back" type="button" aria-label="返回上一题">←</button>
+      <div class="quiz-top__count"><span id="quiz-cur">01</span><span>/</span> <span id="quiz-total">12</span></div>
+      <span class="quiz-top__brand">16 型人格 2027</span>
+    </header>
+
+    <div class="progress" id="progress" aria-hidden="true"></div>
+
+    <div class="q-stage">
+      <article class="q-card" id="q-card">
+        <div class="q-scene">
+          <span class="q-scene__no" id="q-scene-no">Q.01</span>
+          <span class="q-scene__line" aria-hidden="true"></span>
+          <span id="q-scene">深夜 11 点</span>
+        </div>
+        <h2 class="q-text" id="q-text"></h2>
+        <div class="q-options" id="q-options"></div>
+      </article>
+    </div>
+
+    <p class="quiz-hint">没有对错，凭第一直觉选就好</p>
+    <footer class="mini-foot">仅供娱乐 · 非专业心理测评</footer>
+  </section>
+
+  <!-- ================= 结果 ================= -->
+  <section class="screen screen--result" id="screen-result" aria-labelledby="result-name">
+    <header class="masthead">
+      <div class="masthead__brand"><span class="dot" aria-hidden="true"></span>16 型人格 2027</div>
+      <div class="masthead__meta">YOUR 2027 PERSONA</div>
+    </header>
+
+    <div class="result-hero">
+      <div class="result-eyebrow"><span class="result-eyebrow__text" id="result-eyebrow-text">你的 2027 专属测试结果</span><span class="result-issue">ISSUE 01</span></div>
+      <div class="result-code" id="result-code" aria-label="人格代码"></div>
+      <div class="result-name-wrap">
+        <h2 class="result-name" id="result-name"></h2>
+        <span class="result-star" aria-hidden="true">✦</span>
+      </div>
+      <p class="result-tagline" id="result-tagline"></p>
+    </div>
+
+    <section class="panel" aria-labelledby="axes-title">
+      <h3 class="panel__title" id="axes-title"><span class="panel__no">01</span>2027 人格配方</h3>
+      <div id="result-axes"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="desc-title">
+      <h3 class="panel__title" id="desc-title"><span class="panel__no">02</span>你是什么人设</h3>
+      <p class="panel__text" id="result-desc"></p>
+    </section>
+
+    <div class="mini-grid">
+      <section class="panel" aria-labelledby="kw-title">
+        <h3 class="panel__title panel__title--sm" id="kw-title"><span class="panel__no">03</span>2027 关键词</h3>
+        <div class="chips" id="result-keywords"></div>
+      </section>
+      <section class="panel" aria-labelledby="buff-title">
+        <h3 class="panel__title panel__title--sm" id="buff-title"><span class="panel__no">04</span>幸运 Buff</h3>
+        <p class="panel__text panel__text--sm" id="result-buff"></p>
+      </section>
+    </div>
+
+    <section class="panel panel--forecast" aria-labelledby="forecast-title">
+      <h3 class="panel__title" id="forecast-title"><span class="panel__no">05</span>2027 玄学预告</h3>
+      <p class="panel__text panel__text--strong" id="result-forecast"></p>
+    </section>
+
+    <div class="mini-grid">
+      <section class="panel" aria-labelledby="partner-title">
+        <h3 class="panel__title panel__title--sm" id="partner-title"><span class="panel__no">06</span>天选搭子</h3>
+        <div id="result-partner"></div>
+      </section>
+      <section class="panel panel--avoid" aria-labelledby="avoid-title">
+        <h3 class="panel__title panel__title--sm" id="avoid-title"><span class="panel__no">07</span>避雷提示</h3>
+        <p class="panel__text panel__text--sm" id="result-avoid"></p>
+      </section>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn btn--primary" id="btn-poster" type="button">✦ 生成我的结果海报</button>
+      <button class="btn btn--ghost" id="btn-copy" type="button">复制发疯文案</button>
+      <button class="btn btn--text" id="btn-retry" type="button">再测一次</button>
+    </div>
+    <footer class="mini-foot">16 型人格 2027 · MBTI 风 · 仅供娱乐 · 非专业心理测评</footer>
+  </section>
+</main>
+
+<!-- 海报弹窗 -->
+<div class="modal" id="poster-modal" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__sheet" role="dialog" aria-modal="true" aria-labelledby="poster-title">
+    <div class="modal__head">
+      <h3 id="poster-title">你的 2027 结果海报</h3>
+      <button type="button" class="icon-btn icon-btn--sm" data-close aria-label="关闭海报弹窗">✕</button>
+    </div>
+    <p class="modal__hint">长按图片保存到相册，或点下方按钮下载海报</p>
+    <div class="poster-preview"><img id="poster-img" alt="16 型人格 2027 跨年限定结果海报"></div>
+    <a class="btn btn--primary" id="poster-download" href="#" download="16xing-2027.png">下载海报</a>
+    <p class="modal__tip">发小红书时带上 #16型人格2027 #跨年限定 #人格测试，更容易被刷到</p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* =========================================================
+     1) 可修改配置：品牌、海报底部文案、复制文案、二维码
+     ========================================================= */
+  const CONFIG = {
+    brand: "",                                       // 固定账号名：留空 = 不显示；填写如 "@你的小红书号" 则显示在封面底部与海报底部
+    posterFooter: "跨年限定 · 测测你的 2027 新物种",  // 仅填写了 brand 时，显示在海报底部第二行
+    copyTail: "跨年限定小测试，你也来测测自己的 2027 人格新物种，测完评论区告诉我你是哪一型👇", // 复制文案的结尾引导
+    posterQr: "",                                    // 可选：二维码图片地址（同源图片或 data URL），留空不显示
+  };
+
+  const BASE_TITLE = "16 型人格 2027 · 跨年限定小测试";
+
+  /* =========================================================
+     2) 四个「2027 新维度」
+        每个维度两个对立极，共 2^4 = 16 型
+     ========================================================= */
+  const AXES = [
+    {
+      id: "ai", name: "AI 浓度", accent: "#2F5BFF", accentFg: "#FFF7E8",
+      poles: {
+        A: { key: "A", label: "AI 共生体", bg: "#2F5BFF", fg: "#FFF7E8" },
+        H: { key: "H", label: "手动挡人类", bg: "#1B1A17", fg: "#FFF7E8" },
+      },
+    },
+    {
+      id: "social", name: "社交浓度", accent: "#FF4B2B", accentFg: "#FFF7E8",
+      poles: {
+        N: { key: "N", label: "浓人", bg: "#FF4B2B", fg: "#FFF7E8" },
+        L: { key: "L", label: "淡人", bg: "#12A594", fg: "#FFF7E8" },
+      },
+    },
+    {
+      id: "pace", name: "前进姿态", accent: "#FF8A1F", accentFg: "#1B1A17",
+      poles: {
+        R: { key: "R", label: "冲人", bg: "#FF8A1F", fg: "#1B1A17" },
+        F: { key: "F", label: "漂人", bg: "#8E5BFF", fg: "#FFF7E8" },
+      },
+    },
+    {
+      id: "mystic", name: "玄学浓度", accent: "#FF6FA5", accentFg: "#1B1A17",
+      poles: {
+        M: { key: "M", label: "玄学体质", bg: "#FF6FA5", fg: "#1B1A17" },
+        S: { key: "S", label: "科学脑", bg: "#1F9D6B", fg: "#FFF7E8" },
+      },
+    },
+  ];
+
+  /* =========================================================
+     3) 题目：12 道（每个维度 3 道，不会平票）
+        axis 对应 AXES.id；options[].pole 对应维度里的字母
+     ========================================================= */
+  const QUESTIONS = [
+    // —— AI 浓度 ——
+    {
+      axis: "ai", scene: "深夜 11 点",
+      q: "老板突然丢来一个没做过的任务，明天就要交。你的第一反应是？",
+      options: [
+        { pole: "A", text: "打开 AI，先让它搭个框架，我再慢慢改" },
+        { pole: "H", text: "先自己搜资料捋思路，AI 写的我不太放心" },
+      ],
+    },
+    // —— 社交浓度 ——
+    {
+      axis: "social", scene: "团建饭局",
+      q: "一桌人聊得正嗨，突然有人把话题抛给你，你会——",
+      options: [
+        { pole: "N", text: "接住！顺手再抛个梗，全场的笑声归我管" },
+        { pole: "L", text: "礼貌微笑点头，内心希望话题快点过去" },
+      ],
+    },
+    // —— 前进姿态 ——
+    {
+      axis: "pace", scene: "2027 第一天",
+      q: "2027 年的第一天，你大概率在干嘛？",
+      options: [
+        { pole: "R", text: "列年度目标、拆季度计划，日程表已经排到三月" },
+        { pole: "F", text: "先睡到自然醒，计划嘛，写个「随缘」就够了" },
+      ],
+    },
+    // —— 玄学浓度 ——
+    {
+      axis: "mystic", scene: "刷到一条运势",
+      q: "刷到一条「2027 水瓶座大运来了」，你的反应是——",
+      options: [
+        { pole: "M", text: "先收藏！再看看本周幸运色，宁可信其有" },
+        { pole: "S", text: "直接划走：我的运势我自己说了算" },
+      ],
+    },
+    // —— AI 浓度 ——
+    {
+      axis: "ai", scene: "周五下午茶",
+      q: "朋友在群里问「周末去哪玩」，你会——",
+      options: [
+        { pole: "A", text: "甩给 AI 做个攻略，路线、餐厅、备选一次到位" },
+        { pole: "H", text: "直接问本地朋友，或者自己翻收藏夹慢慢找" },
+      ],
+    },
+    // —— 社交浓度 ——
+    {
+      axis: "social", scene: "下班路上",
+      q: "下班路上看到一片超绝的晚霞，你的第一反应是——",
+      options: [
+        { pole: "N", text: "拍照、发朋友圈、发给三个好友：快看！" },
+        { pole: "L", text: "多看两眼，在心里「哇」一声，然后继续赶路" },
+      ],
+    },
+    // —— 前进姿态 ——
+    {
+      axis: "pace", scene: "突然空出一天",
+      q: "原本的安排取消了，突然多出一整天，你会——",
+      options: [
+        { pole: "R", text: "立刻安排上：健身、读书、见朋友，绝不能浪费" },
+        { pole: "F", text: "太好了，先躺着刷会儿手机，想到干嘛再干嘛" },
+      ],
+    },
+    // —— 玄学浓度 ——
+    {
+      axis: "mystic", scene: "重要决定前",
+      q: "做重要决定之前，你会有自己的「小仪式」吗？",
+      options: [
+        { pole: "M", text: "会！转发锦鲤、看眼黄历，抛个硬币问问天意" },
+        { pole: "S", text: "更相信列一张优缺点清单，数据不会骗人" },
+      ],
+    },
+    // —— AI 浓度 ——
+    {
+      axis: "ai", scene: "失眠的凌晨",
+      q: "有些心事不知道跟谁说，你更可能——",
+      options: [
+        { pole: "A", text: "和 AI 聊到凌晨三点，反正它秒回还不评判我" },
+        { pole: "H", text: "找真人朋友、写日记，或者干脆自己消化" },
+      ],
+    },
+    // —— 社交浓度 ——
+    {
+      axis: "social", scene: "熬过低谷",
+      q: "终于熬过一段低谷期，你想怎么庆祝？",
+      options: [
+        { pole: "N", text: "叫上一群朋友吃饭唱歌，热闹一场才算翻篇" },
+        { pole: "L", text: "给自己点杯奶茶，窝在被子里安静回血" },
+      ],
+    },
+    // —— 前进姿态 ——
+    {
+      axis: "pace", scene: "新机会出现",
+      q: "有个不错的新机会，但需要你跳出舒适圈，你会——",
+      options: [
+        { pole: "R", text: "先答应下来，边做边学，机会不等人" },
+        { pole: "F", text: "先观察观察，等想清楚了再说，不急" },
+      ],
+    },
+    // —— 玄学浓度 ——
+    {
+      axis: "mystic", scene: "事情搞砸了",
+      q: "精心准备的事情搞砸了，你的第一反应是——",
+      options: [
+        { pole: "M", text: "是不是最近水逆？先敲两下电子木鱼压压惊" },
+        { pole: "S", text: "复盘一下哪一步出了问题，下次改掉就好" },
+      ],
+    },
+  ];
+
+  /* =========================================================
+     4) 16 型人格文案库
+        name 类型名 / color 主题色 / tagline 一句话人设
+        desc 详细描述 / keywords 关键词 / forecast 玄学预告
+        partner 天选搭子代码 / partnerNote 搭子说明
+        avoid 避雷提示 / buff 幸运 Buff
+     ========================================================= */
+  const TYPES = {
+    /* ---------- A：AI 共生体 ---------- */
+    ANRM: {
+      name: "赛博锦鲤卷王", color: "#FF4B2B",
+      tagline: "用 AI 算卦，靠锦鲤续命，卷得风生水起。",
+      desc: "你是 2027 年的版本之子：左手 AI，右手玄学，中间是一颗停不下来的好胜心。别人还在纠结要不要开始，你已经让 AI 写好三版方案，顺便转发了一条锦鲤。热闹、敢冲，还带点神秘主义，朋友有事第一个想到你，因为你总能把场面撑起来。",
+      keywords: ["#人形永动机", "#AI玄学双修", "#氛围组组长"],
+      forecast: "2027 年你的关键词是「接得住」：机会来得比往年密，别光顾着冲，记得挑一挑。",
+      partner: "HLFS", partnerNote: "一个负责踩油门，一个负责看导航，绝配。",
+      avoid: "最怕遇到已读不回还拖后腿的队友，会把你气到当场敲木鱼。",
+      buff: "幸运道具：手机电量 100%",
+    },
+    ANRS: {
+      name: "AI 外挂战神", color: "#2F5BFF",
+      tagline: "情绪高涨的效率怪物，人机合体的六边形战士。",
+      desc: "你相信工具、相信数据，也相信自己。AI 在你手里不是玩具，是外挂：一个人干出一个团队的活，还顺手带动全场气氛。你目标感强、执行力狠，唯一的问题是——别人跟你的节奏有点喘。",
+      keywords: ["#人机合体", "#效率狂魔", "#自带推进器"],
+      forecast: "2027 年你会被更多人看见，但记得给自己留几个「什么都不干」的晚上。",
+      partner: "ALFM", partnerNote: "他负责佛，你负责卷，刚好凑成一个完整的人。",
+      avoid: "别默认所有人都跟你一样能一天干 12 小时。",
+      buff: "幸运道具：满格电量 + 待办清单",
+    },
+    ANFM: {
+      name: "氛围感锦鲤", color: "#FF6FA5",
+      tagline: "热闹、随缘、有点小迷信，快乐是唯一 KPI。",
+      desc: "你是聚会里的气氛担当，也是朋友口中「怎么总有好事发生」的那个人。秘诀其实很简单：心态松、嘴甜、敢许愿。AI 帮你写好文案省下时间，你负责发光和接好运。计划赶不上变化？没关系，你本来也没什么计划。",
+      keywords: ["#天选锦鲤", "#快乐至上", "#P人代表"],
+      forecast: "2027 年偏财运和贵人运都在线，随手分享的善意会绕一圈回到你身上。",
+      partner: "ALRS", partnerNote: "你负责热闹，他负责收尾，天作之合。",
+      avoid: "别在截止日前一天才想起来还有正事没做。",
+      buff: "幸运道具：转发过的锦鲤",
+    },
+    ANFS: {
+      name: "松弛感体验官", color: "#FF8A1F",
+      tagline: "爱玩爱分享的乐天派，用 AI 省下时间认真快乐。",
+      desc: "你好奇、热烈、想得开。新东西你总是第一批尝鲜，但不会被工具绑架——AI 用来省事，生活用来体验。你相信看得见摸得着的快乐，也相信「船到桥头自然直」。和你在一起，普通的日子也会变得很有滋味。",
+      keywords: ["#人间体验派", "#松弛感拉满", "#快乐科学家"],
+      forecast: "2027 年适合多出去走走，一次说走就走的旅行会带来意外的好机会。",
+      partner: "ALRM", partnerNote: "他帮你把路铺好，你带他去看风景。",
+      avoid: "别一时兴起答应太多事，你的日程表也需要喘口气。",
+      buff: "幸运道具：说走就走的车票",
+    },
+    ALRM: {
+      name: "闷声卷王", color: "#12A594",
+      tagline: "表面云淡风轻，背地里一边敲木鱼一边赶 KPI。",
+      desc: "你是典型的「淡人狠角色」：不爱声张，不爱社交，但目标写在备忘录里，一个都没落下。别人靠喊口号，你靠默默用 AI 把活干完，再敲两下电子木鱼求个心安。你不争不抢，可结果出来的时候，大家才发现你早就赢麻了。",
+      keywords: ["#无声狠人", "#电子木鱼常驻", "#备忘录选手"],
+      forecast: "2027 年是你闷声干大事的一年，越低调越顺，别被热闹带乱节奏。",
+      partner: "ANFM", partnerNote: "她替你社交，你替她兜底。",
+      avoid: "别把所有压力都自己扛，偶尔说一句「我需要帮忙」不丢人。",
+      buff: "幸运道具：电子木鱼",
+    },
+    ALRS: {
+      name: "静音模式战神", color: "#2F5BFF",
+      tagline: "不声不响把事做完，AI 是你最靠谱的同事。",
+      desc: "你的社交电量常年 20%，但办事效率高得吓人。你讨厌无效沟通，能发文字绝不打电话，能让 AI 处理绝不自己硬扛。你看起来冷静到有点疏离，其实只是把力气都花在了正事上——结果不会陪你演戏，你比谁都清楚。",
+      keywords: ["#事已办完勿念", "#效率至上", "#低电量高输出"],
+      forecast: "2027 年适合深耕一门硬技能，你的安静会变成别人替代不了的底气。",
+      partner: "HNFM", partnerNote: "她负责破冰，你负责把事办成。",
+      avoid: "别老用「嗯」「哦」回复在乎你的人，他们看到的不是效率，是冷淡。",
+      buff: "幸运道具：降噪耳机",
+    },
+    ALFM: {
+      name: "赛博躺平仙人", color: "#8E5BFF",
+      tagline: "淡到极致，随缘到极致，靠 AI 和玄学活着的神仙。",
+      desc: "你的人生哲学是：能躺着不坐着，能明天做不今天做。但神奇的是，你总能在最后一刻被好运捞起来——AI 帮你写完该写的，锦鲤帮你挡掉该挡的。别人说你佛，你只是懒得解释：不是不努力，是努力也要挑时候。",
+      keywords: ["#佛系天花板", "#玄学续命", "#随缘大师"],
+      forecast: "2027 年你的「懒人运」有点东西，但记得偶尔主动一次，好运也怕等太久。",
+      partner: "ANRS", partnerNote: "他带你飞，你教他慢下来。",
+      avoid: "别把「随缘」当成拖延的借口，尤其是房租和体检。",
+      buff: "幸运道具：WiFi + 好运喷雾",
+    },
+    ALFS: {
+      name: "低电量观察员", color: "#1F9D6B",
+      tagline: "情绪淡、计划淡，但脑子一直很清醒。",
+      desc: "你是人群里最安静、却什么都看在眼里的人。不爱凑热闹，也不爱被打乱节奏，AI 是你的省力工具，不是精神寄托。你随缘但不糊涂，佛系但有底线。别人以为你没想法，其实你只是懒得浪费情绪。",
+      keywords: ["#人间静音键", "#冷眼旁观", "#清醒的淡人"],
+      forecast: "2027 年适合做减法，砍掉不必要的社交和目标，你会轻松很多。",
+      partner: "HNRM", partnerNote: "她带你去热闹，你提醒她别上头。",
+      avoid: "别让「懒得解释」变成误会，重要的人值得你多说两句。",
+      buff: "幸运道具：一杯温开水",
+    },
+    /* ---------- H：手动挡人类 ---------- */
+    HNRM: {
+      name: "锦鲤本鲤", color: "#FF4B2B",
+      tagline: "不信 AI 信锦鲤，热闹又拼命，全靠自己冲。",
+      desc: "你是行动力爆棚的乐观主义者：相信好运，更相信好运是拼出来的。AI 再方便，你也更愿意亲自试试手感；计划再完美，也挡不住你当场冲出去的冲动。你热烈、仗义、有感染力，走到哪儿都能把一桌人带动起来。",
+      keywords: ["#人间小太阳", "#自助者天助", "#说干就干"],
+      forecast: "2027 年贵人运很旺，多出门见人，机会藏在饭局和朋友的介绍里。",
+      partner: "ALFS", partnerNote: "你负责热闹，他负责冷静，刚好互相拉住。",
+      avoid: "别一拍脑袋就梭哈，冲动之前先睡一觉。",
+      buff: "幸运道具：红绳手链",
+    },
+    HNRS: {
+      name: "人形推土机", color: "#2F5BFF",
+      tagline: "相信双手和逻辑，情绪外放，说干就干。",
+      desc: "你是团队里最靠得住的那个人：目标明确、逻辑在线、执行力拉满，还毫不掩饰自己的热情。AI 写的东西你要亲自核对，别人画的饼你要亲手落实。你不太理解什么叫「内耗」，因为在你想明白之前，事情已经被你干完了。",
+      keywords: ["#实干狂人", "#热血又讲理", "#自带BGM"],
+      forecast: "2027 年适合挑起大梁，但别把队友的活也全揽了。",
+      partner: "ALFM", partnerNote: "你恨铁不成钢，他教你放轻松。",
+      avoid: "别拿自己的标准要求所有人，慢一点的人不是不努力。",
+      buff: "幸运道具：一杯冰美式",
+    },
+    HNFM: {
+      name: "野生锦鲤", color: "#FFC93C",
+      tagline: "不用 AI 不用计划，靠热情和玄学野蛮生长。",
+      desc: "你是朋友圈里最鲜活的那一个：想一出是一出，说走就走，运气还莫名地好。你不爱用工具，觉得亲手折腾才有意思；你也没什么周密计划，却总能在关键时刻遇到对的人、对的事。你的快乐很简单，你的存在本身就很治愈。",
+      keywords: ["#野蛮生长", "#天选幸运儿", "#快乐制造机"],
+      forecast: "2027 年适合大胆尝试新事物，你越松弛，好运越爱找你。",
+      partner: "ALRS", partnerNote: "你负责闹，他负责把烂摊子收好。",
+      avoid: "别把「交给天意」用在签合同和转账上。",
+      buff: "幸运道具：四叶草",
+    },
+    HNFS: {
+      name: "人间游乐场", color: "#FF8A1F",
+      tagline: "热爱生活，相信经验，随性但清醒。",
+      desc: "你对世界永远保有好奇心，喜欢亲手体验，而不是隔着屏幕看别人玩。你热情、随和、想法多，计划赶不上变化也没关系，反正你总能在变化里找到好玩的部分。你相信真实的人和真实的体验，那是 AI 给不了的。",
+      keywords: ["#好奇心永动机", "#体验派玩家", "#松弛又清醒"],
+      forecast: "2027 年适合学点新东西，一门「无用但好玩」的手艺会给你带来惊喜。",
+      partner: "HLRM", partnerNote: "他稳你野，一动一静刚刚好。",
+      avoid: "别因为贪玩把正事拖到最后一秒，你的潜力不止于此。",
+      buff: "幸运道具：相机",
+    },
+    HLRM: {
+      name: "隐世扫地僧", color: "#12A594",
+      tagline: "不声不响目标明确，信手感也信运气。",
+      desc: "你低调得像个路人，其实心里门儿清：该做什么、什么时候做、做到什么程度，全都有数。你不爱用花里胡哨的工具，更信自己的手感和一点点机缘。你很少需要热闹充电，独处反而让你把事想得更透。等你出手的时候，大家才反应过来：原来高手在这儿。",
+      keywords: ["#高手在民间", "#低调狠人", "#佛系实力派"],
+      forecast: "2027 年适合默默积累，你的实力会在一个意想不到的场合被看见。",
+      partner: "HNFS", partnerNote: "她带你看世界，你替她稳住后方。",
+      avoid: "别太习惯一个人扛，偶尔让别人也参与进来。",
+      buff: "幸运道具：一杯热茶",
+    },
+    HLRS: {
+      name: "冷面手艺人", color: "#8E5BFF",
+      tagline: "手动挡的坚定执行者，情绪极简，逻辑极强。",
+      desc: "你是那种「人狠话不多」的类型：不追新工具，不迷信捷径，靠的是扎实的手艺和清晰的判断。你有自己的节奏和目标，不喜欢被打断，也不喜欢无效社交。别人觉得你高冷，其实你只是把热情都留给了真正在乎的事。",
+      keywords: ["#安静的实力派", "#人狠话不多", "#长期主义者"],
+      forecast: "2027 年适合靠作品说话，少解释、多交付，时间会替你证明。",
+      partner: "HNFM", partnerNote: "她像一阵风，你像一棵树，互相稀罕。",
+      avoid: "别把「我不需要别人」挂在嘴边，你偶尔也需要被接住。",
+      buff: "幸运道具：机械键盘",
+    },
+    HLFM: {
+      name: "古法佛系淡人", color: "#8E5BFF",
+      tagline: "手敲木鱼，随缘度日，AI 与我无关，缘分到了自然成。",
+      desc: "你活在自己的节奏里：不追热点、不卷、不被工具推着走。事情来了就做，没来就歇着，心里有一尊小小的佛。你相信缘分和运气，也享受慢吞吞的生活。别人看你像退网了，其实你只是把日子过成了自己喜欢的样子。",
+      keywords: ["#电子木鱼长老", "#慢生活", "#缘分会来"],
+      forecast: "2027 年宜养生、宜发呆、宜见想见的人，越慢越有福气。",
+      partner: "ANRS", partnerNote: "他负责和世界赛跑，你负责提醒他吃饭。",
+      avoid: "别让「随缘」耽误了真正想要的东西，偶尔也要主动伸一下手。",
+      buff: "幸运道具：保温杯",
+    },
+    HLFS: {
+      name: "低耗能哲学家", color: "#1F9D6B",
+      tagline: "自给自足的低电量人类，不麻烦别人，也不被科技绑架。",
+      desc: "你清醒、独立、边界感强。热闹是别人的，你有自己的小世界：一本书、一杯茶、一个不用回消息的下午，就足够回血。你不排斥技术，但更相信自己的判断；你看起来什么都不争，其实心里有一套非常坚定的活法。",
+      keywords: ["#人间清醒", "#低耗能生存", "#内核稳定"],
+      forecast: "2027 年适合独处和充电，你越稳，身边的好事越会自己找上门。",
+      partner: "HNRM", partnerNote: "她来敲门，你偶尔也开一下。",
+      avoid: "别让边界感变成一堵墙，值得的人可以请进来坐坐。",
+      buff: "幸运道具：一本没读完的书",
+    },
+  };
+
+  /* =========================================================
+     5) 运行时状态 & DOM
+     ========================================================= */
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+  const POLE_MAP = {};
+  AXES.forEach(axis => {
+    Object.keys(axis.poles).forEach(key => { POLE_MAP[key] = axis.poles[key]; });
+  });
+
+  const els = {
+    screens: $$(".screen"),
+    resultScreen: $("#screen-result"),
+    btnStart: $("#btn-start"),
+    btnBack: $("#btn-back"),
+    btnPoster: $("#btn-poster"),
+    btnCopy: $("#btn-copy"),
+    btnRetry: $("#btn-retry"),
+    progress: $("#progress"),
+    quizCur: $("#quiz-cur"),
+    quizTotal: $("#quiz-total"),
+    qCard: $("#q-card"),
+    qSceneNo: $("#q-scene-no"),
+    qScene: $("#q-scene"),
+    qText: $("#q-text"),
+    qOptions: $("#q-options"),
+    nicknameInput: $("#nickname-input"),
+    resultEyebrow: $("#result-eyebrow-text"),
+    resultCode: $("#result-code"),
+    resultName: $("#result-name"),
+    resultTagline: $("#result-tagline"),
+    resultAxes: $("#result-axes"),
+    resultDesc: $("#result-desc"),
+    resultKeywords: $("#result-keywords"),
+    resultBuff: $("#result-buff"),
+    resultForecast: $("#result-forecast"),
+    resultPartner: $("#result-partner"),
+    resultAvoid: $("#result-avoid"),
+    modal: $("#poster-modal"),
+    posterImg: $("#poster-img"),
+    posterDownload: $("#poster-download"),
+    toast: $("#toast"),
+  };
+
+  const state = {
+    index: 0,
+    answers: [],
+    questions: [],
+    locked: false,
+    nickname: "",
+    lastResult: null,
+    posterUrl: "",
+    toastTimer: 0,
+  };
+
+  /* =========================================================
+     6) 小工具
+     ========================================================= */
+  const pad2 = n => String(n).padStart(2, "0");
+
+  // 昵称只用于展示：去掉控制字符、合并多余空格、最多保留 12 个字
+  function sanitizeNickname(raw) {
+    return Array.from(String(raw || "")
+      .replace(/[\u0000-\u001f\u007f]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()).slice(0, 12).join("");
+  }
+
+  // 结果页 / 海报上的专属抬头
+  function resultEyebrowText() {
+    return state.nickname ? state.nickname + " 的 2027 专属测试结果" : "你的 2027 专属测试结果";
+  }
+
+  function textColorFor(hex) {
+    const c = hex.replace("#", "");
+    const r = parseInt(c.slice(0, 2), 16);
+    const g = parseInt(c.slice(2, 4), 16);
+    const b = parseInt(c.slice(4, 6), 16);
+    const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    return lum > 0.62 ? "#1B1A17" : "#FFF7E8";
+  }
+
+  function showScreen(name) {
+    els.screens.forEach(s => s.classList.toggle("is-active", s.id === "screen-" + name));
+    window.scrollTo(0, 0);
+  }
+
+  function showToast(message) {
+    window.clearTimeout(state.toastTimer);
+    els.toast.textContent = message;
+    els.toast.classList.add("is-show");
+    state.toastTimer = window.setTimeout(() => els.toast.classList.remove("is-show"), 2200);
+  }
+
+  /* =========================================================
+     7) 封面 → 答题 → 结果
+     ========================================================= */
+  function startQuiz() {
+    document.title = BASE_TITLE;
+    state.nickname = sanitizeNickname(els.nicknameInput.value);
+    els.nicknameInput.blur();
+    state.index = 0;
+    state.answers = QUESTIONS.map(() => null);
+    state.locked = false;
+    state.lastResult = null;
+    // 每次开始随机左右调换选项，减少位置偏差
+    state.questions = QUESTIONS.map(q => ({
+      axis: q.axis,
+      scene: q.scene,
+      q: q.q,
+      options: Math.random() > 0.5 ? [q.options[0], q.options[1]] : [q.options[1], q.options[0]],
+    }));
+    showScreen("quiz");
+    renderQuestion();
+  }
+
+  function updateProgress() {
+    $$("i", els.progress).forEach((seg, i) => {
+      seg.classList.toggle("is-done", i < state.index);
+      seg.classList.toggle("is-current", i === state.index);
+    });
+  }
+
+  function renderQuestion() {
+    const total = state.questions.length;
+    const item = state.questions[state.index];
+    const axis = AXES.find(a => a.id === item.axis);
+
+    els.qCard.style.setProperty("--q-accent", axis.accent);
+    els.qCard.style.setProperty("--q-accent-fg", axis.accentFg);
+    els.quizCur.textContent = pad2(state.index + 1);
+    els.qSceneNo.textContent = "Q." + pad2(state.index + 1);
+    els.qScene.textContent = item.scene;
+    els.qText.textContent = item.q;
+    els.btnBack.setAttribute("aria-label", state.index === 0 ? "返回封面" : "上一题");
+
+    els.qOptions.innerHTML = item.options.map(opt => {
+      const p = POLE_MAP[opt.pole];
+      return '<button type="button" class="opt" data-pole="' + opt.pole + '" style="--key-bg:' + p.bg + ';--key-fg:' + p.fg + '">'
+        + '<span class="opt__key">' + p.key + '</span>'
+        + '<span class="opt__text">' + opt.text + '</span>'
+        + '</button>';
+    }).join("");
+
+    $$(".opt", els.qOptions).forEach(btn => {
+      btn.addEventListener("click", () => selectOption(btn.dataset.pole, btn));
+    });
+
+    // 重播入场动画
+    els.qCard.classList.remove("is-enter");
+    void els.qCard.offsetWidth;
+    els.qCard.classList.add("is-enter");
+
+    updateProgress();
+  }
+
+  function selectOption(pole, btn) {
+    if (state.locked) return;
+    state.locked = true;
+    state.answers[state.index] = pole;
+
+    $$(".opt", els.qOptions).forEach(b => {
+      b.classList.toggle("is-picked", b === btn);
+      b.classList.toggle("is-dimmed", b !== btn);
+    });
+
+    window.setTimeout(() => {
+      state.locked = false;
+      if (state.index < state.questions.length - 1) {
+        state.index += 1;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }, 300);
+  }
+
+  function goBack() {
+    if (state.locked) return;
+    if (state.index === 0) {
+      showScreen("cover");
+      return;
+    }
+    state.answers[state.index] = null;
+    state.index -= 1;
+    state.answers[state.index] = null;
+    renderQuestion();
+  }
+
+  function finishQuiz() {
+    const res = computeResult();
+    state.lastResult = res;
+    renderResult(res);
+    showScreen("result");
+    document.title = res.code + " " + res.type.name + "｜16 型人格 2027";
+  }
+
+  /* =========================================================
+     8) 计分
+     ========================================================= */
+  function computeResult() {
+    const tally = {};
+    AXES.forEach(a => { tally[a.id] = {}; });
+
+    QUESTIONS.forEach((q, i) => {
+      const pole = state.answers[i];
+      tally[q.axis][pole] = (tally[q.axis][pole] || 0) + 1;
+    });
+
+    let code = "";
+    const axes = AXES.map(axis => {
+      const keys = Object.keys(axis.poles);
+      const c1 = tally[axis.id][keys[0]] || 0;
+      const c2 = tally[axis.id][keys[1]] || 0;
+      const win = c1 >= c2 ? keys[0] : keys[1];
+      const total = c1 + c2 || 1;
+      const winCount = Math.max(c1, c2);
+      code += win;
+      return Object.assign({}, axis, {
+        keys: keys,
+        win: win,
+        total: total,
+        winCount: winCount,
+        pct: Math.round((winCount / total) * 100),
+      });
+    });
+
+    return { code: code, axes: axes, type: TYPES[code] };
+  }
+
+  /* =========================================================
+     9) 渲染结果页
+     ========================================================= */
+  function buildAxesHTML(res) {
+    return res.axes.map(axis => {
+      const k1 = axis.keys[0];
+      const k2 = axis.keys[1];
+      const p1 = axis.poles[k1];
+      const p2 = axis.poles[k2];
+      const winPole = axis.poles[axis.win];
+      const isLeft = axis.win === k1;
+
+      const fillStyle = "width:" + axis.pct + "%;background:" + winPole.bg + ";" + (isLeft ? "" : "margin-left:auto;");
+      const poleHTML = (pole, key, isWin, side) => {
+        const chip = '<i style="' + (isWin ? "background:" + pole.bg + ";color:" + pole.fg + ";" : "") + '">' + key + '</i>';
+        const label = '<em>' + pole.label + '</em>';
+        return '<span class="axis-pole' + (isWin ? " is-win" : "") + '">' + (side === "left" ? chip + label : label + chip) + '</span>';
+      };
+
+      return '<div class="axis-row">'
+        + '<div class="axis-row__top"><span class="axis-row__name">' + axis.name + '</span>'
+        + '<span class="axis-row__score">' + axis.winCount + '<small>/' + axis.total + '</small></span></div>'
+        + '<div class="axis-row__bar"><span style="' + fillStyle + '"></span></div>'
+        + '<div class="axis-row__poles">' + poleHTML(p1, k1, isLeft, "left") + poleHTML(p2, k2, !isLeft, "right") + '</div>'
+        + '</div>';
+    }).join("");
+  }
+
+  function renderResult(res) {
+    const T = res.type;
+    els.resultScreen.style.setProperty("--accent", T.color);
+    els.resultScreen.style.setProperty("--accent-fg", textColorFor(T.color));
+
+    els.resultCode.innerHTML = res.code.split("").map((ch, i) => {
+      const p = POLE_MAP[ch];
+      return '<span class="code-tile" style="--tile-bg:' + p.bg + ';--tile-fg:' + p.fg + ';--d:' + (i * 0.09 + 0.08).toFixed(2) + 's">' + ch + '</span>';
+    }).join("");
+
+    els.resultEyebrow.textContent = resultEyebrowText();
+    els.resultName.textContent = T.name;
+    els.resultTagline.textContent = T.tagline;
+    els.resultDesc.textContent = T.desc;
+    els.resultKeywords.innerHTML = T.keywords.map(k => '<span class="chip">' + k + '</span>').join("");
+    els.resultBuff.textContent = T.buff;
+    els.resultForecast.textContent = T.forecast;
+    els.resultAvoid.textContent = T.avoid;
+    els.resultAxes.innerHTML = buildAxesHTML(res);
+
+    const P = TYPES[T.partner];
+    els.resultPartner.innerHTML = '<div class="partner__id">'
+      + '<span class="partner__code" style="background:' + P.color + ';color:' + textColorFor(P.color) + '">' + T.partner + '</span>'
+      + '<strong class="partner__name">' + P.name + '</strong>'
+      + '</div>'
+      + '<p class="panel__text panel__text--sm">' + T.partnerNote + '</p>';
+  }
+
+  /* =========================================================
+     10) 结果海报（Canvas 1080 × 1440）
+     ========================================================= */
+  function loadImage(src) {
+    return new Promise(resolve => {
+      const img = new Image();
+      if (/^https?:/i.test(src)) img.crossOrigin = "anonymous";
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+  }
+
+  async function drawPoster(res) {
+    const W = 1080, H = 1440;
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Canvas is not supported");
+
+    const T = res.type;
+    const accent = T.color;
+    const accentFg = textColorFor(accent);
+    const SANS = '"PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans SC","Microsoft YaHei",sans-serif';
+    const SERIF = 'Georgia,"Times New Roman","Songti SC","STSong",serif';
+    const INK = "#1B1A17", CREAM = "#FBF1DF", PAPER = "#FFF9EE", MUTED = "#5F574B";
+    const L = 64, R = W - 64, CW = R - L;
+
+    const font = (weight, size, family) => { ctx.font = weight + " " + size + "px " + (family || SANS); };
+
+    function roundRect(x, y, w, h, r) {
+      const rr = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rr);
+      ctx.arcTo(x + w, y + h, x, y + h, rr);
+      ctx.arcTo(x, y + h, x, y, rr);
+      ctx.arcTo(x, y, x + w, y, rr);
+      ctx.closePath();
+    }
+
+    // 中文按字、英文/数字按词换行；并避免标点出现在行首 / 行尾
+    const NO_START = "，。、；：！？）》」』”’…,.!?;:)]}";
+    const NO_END = "（《「『“‘([{";
+    function wrapAll(text, maxWidth) {
+      const tokens = text.match(/[A-Za-z0-9#@._+\-]+|\s+|[^\s]/g) || [];
+      const lines = [];
+      let cur = "";
+      tokens.forEach(tk => {
+        if (cur === "" && /^\s+$/.test(tk)) return;
+        if (cur === "" || ctx.measureText(cur + tk).width <= maxWidth) {
+          cur += tk;
+          return;
+        }
+        if (NO_START.indexOf(tk) !== -1) {
+          // 标点不放行首，允许轻微超出宽度跟着上一行
+          cur += tk;
+          return;
+        }
+        let carry = "";
+        const lastChar = cur.slice(-1);
+        if (NO_END.indexOf(lastChar) !== -1) {
+          carry = lastChar;
+          cur = cur.slice(0, -1);
+        }
+        lines.push(cur.replace(/\s+$/, ""));
+        cur = carry + tk.replace(/^\s+/, "");
+      });
+      if (cur.trim()) lines.push(cur.replace(/\s+$/, ""));
+      return lines;
+    }
+
+    function fitLines(text, maxWidth, maxLines) {
+      let lines = wrapAll(text, maxWidth);
+      if (lines.length <= maxLines) return lines;
+      lines = lines.slice(0, maxLines);
+      let last = lines[maxLines - 1];
+      while (last.length > 1 && ctx.measureText(last + "…").width > maxWidth) last = last.slice(0, -1);
+      lines[maxLines - 1] = last.replace(/[，。、；：\s]+$/, "") + "…";
+      return lines;
+    }
+
+    // 单行自适应字号：超出宽度就一路缩小
+    function fontFit(text, weight, maxSize, minSize, maxWidth, family) {
+      let size = maxSize;
+      while (size > minSize) {
+        font(weight, size, family);
+        if (ctx.measureText(text).width <= maxWidth) break;
+        size -= 2;
+      }
+      font(weight, size, family);
+      return size;
+    }
+
+    /* ---- 1. 背景 + 波点 ---- */
+    ctx.fillStyle = CREAM;
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(27,26,23,.055)";
+    for (let y = 22; y < H; y += 30) {
+      for (let x = 22; x < W; x += 30) {
+        ctx.beginPath();
+        ctx.arc(x, y, 1.7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    /* ---- 2. 顶部刊头 ---- */
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#FF4B2B";
+    roundRect(L, 52, 34, 34, 8); ctx.fill();
+    ctx.strokeStyle = INK; ctx.lineWidth = 3;
+    roundRect(L, 52, 34, 34, 8); ctx.stroke();
+    ctx.fillStyle = INK;
+    font(800, 28);
+    ctx.fillText("16 型人格 2027 · MBTI 风", L + 48, 81);
+    ctx.textAlign = "right";
+    font("italic 700", 28, SERIF);
+    ctx.fillText("ISSUE 01", R, 81);
+    ctx.fillStyle = INK;
+    ctx.fillRect(L, 104, CW, 2.5);
+
+    /* ---- 3. 四个字母色块 ---- */
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    const tile = 144, gap = 22, startX = (W - (tile * 4 + gap * 3)) / 2, startY = 148;
+    const rots = [-4, 3, -3, 4];
+    res.code.split("").forEach((ch, i) => {
+      const pole = POLE_MAP[ch];
+      const cx = startX + i * (tile + gap) + tile / 2;
+      const cy = startY + tile / 2;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate((rots[i] * Math.PI) / 180);
+      ctx.fillStyle = INK;
+      roundRect(-tile / 2 + 8, -tile / 2 + 8, tile, tile, 26); ctx.fill();
+      ctx.fillStyle = pole.bg;
+      roundRect(-tile / 2, -tile / 2, tile, tile, 26); ctx.fill();
+      ctx.strokeStyle = INK; ctx.lineWidth = 4;
+      roundRect(-tile / 2, -tile / 2, tile, tile, 26); ctx.stroke();
+      ctx.fillStyle = pole.fg;
+      font(700, 104, SERIF);
+      ctx.fillText(ch, 0, 6);
+      ctx.restore();
+    });
+    ctx.textBaseline = "alphabetic";
+
+    /* ---- 4. 贴纸（放在刊头空白处，不遮挡字母色块） ---- */
+    ctx.save();
+    ctx.translate(722, 76);
+    ctx.rotate((6 * Math.PI) / 180);
+    ctx.fillStyle = INK;
+    roundRect(-108 + 5, -28 + 5, 216, 56, 13); ctx.fill();
+    ctx.fillStyle = "#FFC93C";
+    roundRect(-108, -28, 216, 56, 13); ctx.fill();
+    ctx.strokeStyle = INK; ctx.lineWidth = 4;
+    roundRect(-108, -28, 216, 56, 13); ctx.stroke();
+    ctx.fillStyle = INK;
+    font(800, 27);
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("2027 跨年限定", 0, 2);
+    ctx.restore();
+    ctx.textBaseline = "alphabetic";
+    ctx.textAlign = "left";
+
+    /* ---- 5. 眉题 + 类型名 + 一句话人设 ---- */
+    ctx.fillStyle = MUTED;
+    font(700, 24);
+    ctx.fillText("✦ " + resultEyebrowText(), L, 342);
+
+    ctx.fillStyle = INK;
+    fontFit(T.name, 800, 80, 52, CW);
+    ctx.fillText(T.name, L, 424);
+
+    ctx.fillStyle = accent;
+    roundRect(L, 442, 104, 8, 4); ctx.fill();
+
+    ctx.fillStyle = MUTED;
+    fontFit(T.tagline, 600, 32, 24, CW);
+    ctx.fillText(T.tagline, L, 502);
+
+    ctx.fillStyle = INK;
+    ctx.fillRect(L, 536, CW, 2.5);
+
+    /* ---- 6. 人格配方 ---- */
+    ctx.fillStyle = accent;
+    roundRect(L, 572, 18, 18, 5); ctx.fill();
+    ctx.strokeStyle = INK; ctx.lineWidth = 3;
+    roundRect(L, 572, 18, 18, 5); ctx.stroke();
+    ctx.fillStyle = INK;
+    font(800, 26);
+    ctx.fillText("2027 人格配方", L + 30, 591);
+
+    const rowTop = 630, rowStep = 76;
+    res.axes.forEach((axis, i) => {
+      const top = rowTop + i * rowStep;
+      const winPole = axis.poles[axis.win];
+      const k1 = axis.keys[0];
+
+      // 字母色块
+      ctx.fillStyle = winPole.bg;
+      roundRect(L, top, 40, 40, 11); ctx.fill();
+      ctx.strokeStyle = INK; ctx.lineWidth = 3;
+      roundRect(L, top, 40, 40, 11); ctx.stroke();
+      ctx.fillStyle = winPole.fg;
+      font(700, 26, SERIF);
+      ctx.textAlign = "center";
+      ctx.fillText(axis.win, L + 20, top + 21);
+
+      // 维度名 + 胜出极
+      ctx.textAlign = "left";
+      ctx.fillStyle = INK;
+      font(700, 27);
+      ctx.fillText(axis.name, L + 54, top + 28);
+      ctx.textAlign = "right";
+      ctx.fillStyle = MUTED;
+      font(600, 23);
+      ctx.fillText(winPole.label + "  " + axis.winCount + "/" + axis.total, R, top + 28);
+
+      // 进度条
+      const barY = top + 48, barH = 12;
+      ctx.fillStyle = "#E7DBC4";
+      roundRect(L, barY, CW, barH, 6); ctx.fill();
+      const fw = Math.max(barH, CW * axis.pct / 100);
+      const fx = axis.win === k1 ? L : R - fw;
+      ctx.fillStyle = winPole.bg;
+      roundRect(fx, barY, fw, barH, 6); ctx.fill();
+    });
+
+    /* ---- 7. 玄学预告色块 ---- */
+    const boxY = 952, boxH = 140;
+    ctx.fillStyle = INK;
+    roundRect(L + 8, boxY + 8, CW, boxH, 24); ctx.fill();
+    ctx.fillStyle = accent;
+    roundRect(L, boxY, CW, boxH, 24); ctx.fill();
+    ctx.strokeStyle = INK; ctx.lineWidth = 4;
+    roundRect(L, boxY, CW, boxH, 24); ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = accentFg;
+    font(800, 24);
+    ctx.fillText("✦ 2027 玄学预告", L + 28, boxY + 40);
+    font(700, 30);
+    const forecastLines = fitLines(T.forecast, CW - 56, 2);
+    forecastLines.forEach((ln, i) => ctx.fillText(ln, L + 28, boxY + 84 + i * 40));
+
+    /* ---- 8. 关键词 / 天选搭子 / 幸运 Buff ---- */
+    ctx.fillStyle = INK;
+    fontFit(T.keywords.join("  "), 800, 30, 21, CW);
+    ctx.fillText(T.keywords.join("  "), L, 1142);
+
+    const partnerLabel = "天选搭子";
+    ctx.fillStyle = MUTED;
+    font(700, 25);
+    ctx.fillText(partnerLabel, L, 1186);
+    const labelW = ctx.measureText(partnerLabel + "  ").width;
+    ctx.fillStyle = INK;
+    font(800, 28);
+    ctx.fillText(T.partner + " " + TYPES[T.partner].name, L + labelW + 4, 1186);
+
+    ctx.fillStyle = accent;
+    roundRect(L, 1209, 14, 14, 4); ctx.fill();
+    ctx.strokeStyle = INK; ctx.lineWidth = 2.5;
+    roundRect(L, 1209, 14, 14, 4); ctx.stroke();
+    ctx.fillStyle = INK;
+    fontFit(T.buff, 700, 27, 21, CW - 26);
+    ctx.fillText(T.buff, L + 26, 1224);
+
+    /* ---- 9. 底部信息条 ---- */
+    const hasQrCfg = Boolean(CONFIG.posterQr);
+    const stripH = hasQrCfg ? 188 : 156;
+    const stripTop = H - stripH;
+    ctx.fillStyle = INK;
+    ctx.fillRect(0, stripTop, W, stripH);
+
+    // 填了 CONFIG.brand 就显示固定账号；留空则显示用户专属结果署名
+    const hasBrand = Boolean(CONFIG.brand);
+    const brandLine = hasBrand
+      ? CONFIG.brand
+      : (state.nickname ? state.nickname + " 的专属测试结果" : "你的 2027 专属测试结果");
+    const footerLine = hasBrand ? CONFIG.posterFooter : "16 型人格 2027 · MBTI 风 · 跨年限定";
+    const stripMaxW = (hasQrCfg ? R - 150 - 28 : R - 200) - L;
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = CREAM;
+    fontFit(brandLine, 800, 32, 22, stripMaxW);
+    ctx.fillText(brandLine, L, stripTop + 68);
+    ctx.fillStyle = "#CFC4B2";
+    fontFit(footerLine, 600, 24, 18, stripMaxW);
+    ctx.fillText(footerLine, L, stripTop + 110);
+
+    let qrImg = null;
+    if (hasQrCfg) qrImg = await loadImage(CONFIG.posterQr);
+
+    if (qrImg) {
+      const qs = 150, qx = R - qs, qy = stripTop + (stripH - qs) / 2;
+      ctx.fillStyle = PAPER;
+      roundRect(qx, qy, qs, qs, 18); ctx.fill();
+      ctx.drawImage(qrImg, qx + 12, qy + 12, qs - 24, qs - 24);
+    } else {
+      ctx.fillStyle = CREAM;
+      ctx.textAlign = "right";
+      font("italic 700", 72, SERIF);
+      ctx.fillText("2027", R, stripTop + 105);
+    }
+
+    return canvas.toDataURL("image/png");
+  }
+
+  async function openPoster() {
+    const res = state.lastResult;
+    if (!res) return;
+    const btn = els.btnPoster;
+    if (btn.disabled) return;
+    const originalHTML = btn.innerHTML;
+    btn.disabled = true;
+    btn.textContent = "正在生成海报…";
+    try {
+      const dataUrl = await drawPoster(res);
+      state.posterUrl = dataUrl;
+      els.posterImg.src = dataUrl;
+      els.posterDownload.href = dataUrl;
+      els.posterDownload.download = "16型人格2027-" + res.code + "-" + res.type.name + ".png";
+      openModal();
+    } catch (err) {
+      console.error("海报生成失败：", err);
+      showToast("海报生成失败，可以直接截屏保存结果页～");
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = originalHTML;
+    }
+  }
+
+  function openModal() {
+    els.modal.hidden = false;
+    document.body.classList.add("modal-open");
+    const closeBtn = $(".modal__head [data-close]", els.modal);
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeModal() {
+    els.modal.hidden = true;
+    document.body.classList.remove("modal-open");
+    els.btnPoster.focus();
+  }
+
+  /* =========================================================
+     11) 复制分享文案
+     ========================================================= */
+  function buildShareText(res) {
+    const T = res.type;
+    const P = TYPES[T.partner];
+    return [
+      "「16 型人格 2027」" + (state.nickname ? state.nickname + " 的" : "我的") + "专属测试结果：" + res.code + " " + T.name,
+      T.tagline,
+      "2027 玄学预告：" + T.forecast,
+      "天选搭子：" + T.partner + " " + P.name,
+      T.keywords.join(" "),
+      "",
+      CONFIG.copyTail,
+      "#16型人格2027 #MBTI风 #跨年限定 #人格测试 #2027 #趣味测试",
+    ].join("\n");
+  }
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (err) { /* 走下面的兜底方案 */ }
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      ta.style.top = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  async function handleCopy() {
+    const res = state.lastResult;
+    if (!res) return;
+    const ok = await copyText(buildShareText(res));
+    showToast(ok ? "文案已复制，快去小红书发笔记吧～" : "复制没成功，长按结果页手动复制一下～");
+  }
+
+  /* =========================================================
+     12) 初始化
+     ========================================================= */
+  function init() {
+    document.title = BASE_TITLE;
+    $$('[data-bind="brand"]').forEach(el => {
+      el.textContent = CONFIG.brand;
+      el.hidden = !CONFIG.brand;
+    });
+    els.nicknameInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        startQuiz();
+      }
+    });
+    els.quizTotal.textContent = String(QUESTIONS.length);
+    els.progress.innerHTML = QUESTIONS.map(() => "<i></i>").join("");
+    els.progress.style.setProperty("--total", String(QUESTIONS.length));
+
+    els.btnStart.addEventListener("click", startQuiz);
+    els.btnBack.addEventListener("click", goBack);
+    els.btnPoster.addEventListener("click", openPoster);
+    els.btnCopy.addEventListener("click", handleCopy);
+    els.btnRetry.addEventListener("click", startQuiz);
+
+    $$("[data-close]", els.modal).forEach(el => el.addEventListener("click", closeModal));
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && !els.modal.hidden) closeModal();
+    });
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
